@@ -92,6 +92,48 @@ Open the local app in your browser. In Settings, use **Find models on this compu
 
 ---
 
+## Fresh Windows Setup and Collaboration
+
+### Install and run
+
+The Windows installer currently supports Python 3.9 through 3.12 and creates a project-local `venv`. Installing Python 3.12 does not remove other Python versions. With the Python install manager, install the runtime with:
+
+```powershell
+pymanager install 3.12
+```
+
+The install manager itself is separate from the Python runtime. If `py install 3.12` is not recognized because an older Python launcher owns the `py` command, use `pymanager install 3.12`. The current `install.bat` still uses `py`, so a conflicting launcher may need to be resolved before the script can select the newly installed runtime.
+
+Python 3.12.10 was the last 3.12 release with a traditional Windows installer. If using that installer, select **Windows installer (64-bit)**, not the embeddable package.
+
+Then run:
+
+```bat
+install.bat
+start_venv.bat
+python code\server.py
+```
+
+Open [http://localhost:8000](http://localhost:8000) and allow microphone access.
+
+### Testing with a model server on another computer
+
+For normal use, the app looks for Ollama or LM Studio on the same computer. In Windows Sandbox, `localhost` means the Sandbox, not the Windows host. To test against LM Studio on the host, enable network serving in LM Studio, allow it through the host firewall, and enter the host address in **Advanced connection options** in the Sandbox app. This is a test-only setting; do not hard-code personal addresses into the project.
+
+### Sharing the project safely
+
+The project is at [github.com/PirreU/RealtimeVoiceChat](https://github.com/PirreU/RealtimeVoiceChat). Add collaborators through GitHub and use branches and pull requests; do not share passwords or access tokens.
+
+Do not share or commit `.env`, `code/data/settings.json`, or a `venv` directory. They may contain credentials, machine-specific settings, or installed packages. The repository ignores these files; a clean clone is the simplest way to transfer the project.
+
+### Current handoff status
+
+- The focused tests passed, and the installer was smoke-tested with Python 3.11.
+- A complete microphone/TTS session and a clean Sandbox/second-device network test have not yet been verified.
+- The speech dependencies remain pinned to older releases. Updating them requires compatibility checks and testing the STT and TTS paths.
+
+---
+
 ## Running the Application ▶️
 
 1. Activate your environment if needed.
