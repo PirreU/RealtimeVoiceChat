@@ -210,6 +210,21 @@ function setSettingsFeedback(message, state = "") {
   settingsFeedback.className = state ? `settings-feedback ${state}` : "settings-feedback";
 }
 
+function setSettingsSaveFeedback(message, changedSettings = [], state = "") {
+  settingsFeedback.replaceChildren();
+  const summary = document.createElement("span");
+  summary.textContent = message;
+  settingsFeedback.appendChild(summary);
+
+  if (changedSettings.length) {
+    const details = document.createElement("p");
+    details.className = "settings-changes";
+    details.textContent = `Changed: ${changedSettings.join(", ")}`;
+    settingsFeedback.appendChild(details);
+  }
+  settingsFeedback.className = state ? `settings-feedback ${state}` : "settings-feedback";
+}
+
 function updateProviderHelp() {
   const help = PROVIDER_HELP[llmProviderSelect.value] || "Choose the model service you want to use.";
   document.getElementById("llmProviderHelp").textContent = help;
@@ -327,7 +342,15 @@ async function openSettings() {
     detectedProviders.replaceChildren();
     clearAvailableModels();
     providerStatus.textContent = "";
-    setSettingsFeedback("");
+    if (data.restart_required) {
+      setSettingsSaveFeedback(
+        "Settings saved on disk differ from the running app. Restart to apply them.",
+        data.changed_settings || [],
+        "notice"
+      );
+    } else {
+      setSettingsFeedback("");
+    }
   } catch (error) {
     setSettingsFeedback(error.message || "Could not load settings.", "error");
   }
@@ -464,8 +487,11 @@ settingsForm.addEventListener("submit", async (event) => {
       throw new Error(data.detail || "Could not save settings.");
     }
     updateSettingsFields(data.settings);
-    setSettingsFeedback(
-      data.restart_required ? "Settings saved. Restart the app to apply them." : "Settings saved.",
+    setSettingsSaveFeedback(
+      data.restart_required
+        ? "Settings saved. Restart the app to apply the changes."
+        : "Settings saved.",
+      data.changed_settings || [],
       data.restart_required ? "notice" : "success"
     );
   } catch (error) {

@@ -57,6 +57,14 @@ def settings_to_dict(settings: AppSettings) -> dict:
     return settings.dict()
 
 
+def changed_setting_names(saved_settings: dict, active_settings: dict) -> list[str]:
+    return sorted(
+        key
+        for key in set(saved_settings) | set(active_settings)
+        if saved_settings.get(key) != active_settings.get(key)
+    )
+
+
 def validate_settings(settings: AppSettings) -> AppSettings:
     settings.llm_model = settings.llm_model.strip()
     settings.llm_base_url = settings.llm_base_url.strip()

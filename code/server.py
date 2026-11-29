@@ -34,6 +34,7 @@ from starlette.responses import HTMLResponse, Response, FileResponse
 from app_config import (
     AppSettings,
     ProviderProbeRequest,
+    changed_setting_names,
     load_settings,
     save_settings,
     settings_to_dict,
@@ -231,9 +232,11 @@ async def get_settings(request: Request) -> dict:
     settings = load_settings()
     saved_settings = settings_to_dict(settings)
     active_settings = getattr(app.state, "active_settings", saved_settings)
+    changed_settings = changed_setting_names(saved_settings, active_settings)
     return {
         "settings": saved_settings,
-        "restart_required": saved_settings != active_settings,
+        "restart_required": bool(changed_settings),
+        "changed_settings": changed_settings,
         "openai_api_key_configured": bool(os.getenv("OPENAI_API_KEY")),
     }
 
@@ -251,9 +254,11 @@ async def update_settings(settings: AppSettings, request: Request) -> dict:
 
     saved_settings = settings_to_dict(saved)
     active_settings = getattr(app.state, "active_settings", saved_settings)
+    changed_settings = changed_setting_names(saved_settings, active_settings)
     return {
         "settings": saved_settings,
-        "restart_required": saved_settings != active_settings,
+        "restart_required": bool(changed_settings),
+        "changed_settings": changed_settings,
         "openai_api_key_configured": bool(os.getenv("OPENAI_API_KEY")),
     }
 

@@ -295,6 +295,21 @@
     .settings-feedback.error { color: #b63e3e; }
     .settings-feedback.success { color: #1e7f52; }
     .settings-feedback.notice { color: #824d19; }
+    .settings-first-run {
+      margin: 0 0 14px;
+      padding: 10px 12px;
+      border: 1px solid #d7e2eb;
+      border-radius: 8px;
+      background: #eef5fa;
+      color: #35526a;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    .settings-changes {
+      margin: 4px 0 0;
+      color: #824d19;
+      font-size: 0.82rem;
+    }
     @media (max-width: 600px) {
       .chat-container {
         margin: 0;
@@ -445,6 +460,9 @@
          <button id="closeSettingsBtn" class="settings-close" type="button" aria-label="Close settings">&times;</button>
       </div>
       <div id="settingsFeedback" class="settings-feedback" role="status" aria-live="polite"></div>
+      <p class="settings-first-run">
+        First-time setup: choose Ollama or LM Studio, find models on this computer, test the connection, then save.
+      </p>
       <form id="settingsForm">
          <div class="settings-grid">
            <section class="settings-section">

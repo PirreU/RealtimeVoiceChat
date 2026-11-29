@@ -128,7 +128,7 @@ Do not share or commit `.env`, `code/data/settings.json`, or a `venv` directory.
 
 ### Current handoff status
 
-- The focused tests passed, and the installer was smoke-tested with Python 3.11.
+- The focused settings/provider tests passed, the restart-status UI identifies changed settings, and the installer was smoke-tested with Python 3.11.
 - A complete microphone/TTS session and a clean Sandbox/second-device network test have not yet been verified.
 - The speech dependencies remain pinned to older releases. Updating them requires compatibility checks and testing the STT and TTS paths.
 

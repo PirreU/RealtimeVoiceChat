@@ -1,6 +1,6 @@
 import pytest
 
-from app_config import AppSettings, validate_settings
+from app_config import AppSettings, changed_setting_names, validate_settings
 
 
 def test_default_settings_are_valid():
@@ -46,3 +46,10 @@ def test_allows_local_provider_addresses(provider, base_url):
         )
     )
     assert settings.llm_base_url == base_url
+
+
+def test_changed_setting_names_reports_sorted_differences():
+    saved = {"llm_model": "new-model", "tts_engine": "kokoro"}
+    active = {"llm_model": "old-model", "tts_engine": "kokoro", "stt_model": "base.en"}
+
+    assert changed_setting_names(saved, active) == ["llm_model", "stt_model"]
