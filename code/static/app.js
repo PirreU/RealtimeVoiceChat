@@ -22,7 +22,6 @@ const settingsForm = document.getElementById("settingsForm");
 const settingsFeedback = document.getElementById("settingsFeedback");
 const llmProviderSelect = document.getElementById("llmProvider");
 const llmBaseUrlInput = document.getElementById("llmBaseUrl");
-const providerAdvancedSettings = document.getElementById("providerAdvancedSettings");
 const ttsEngineSelect = document.getElementById("ttsEngine");
 const ttsSpeedInput = document.getElementById("ttsSpeed");
 const turnSpeedInput = document.getElementById("turnSpeed");
@@ -215,18 +214,21 @@ function updateProviderHelp() {
   const help = PROVIDER_HELP[llmProviderSelect.value] || "Choose the model service you want to use.";
   document.getElementById("llmProviderHelp").textContent = help;
   const baseUrlPlaceholder = {
-    ollama: "Optional: enter a custom provider address.",
-    openai: "Optional: only use this for a custom OpenAI-compatible proxy.",
-    lmstudio: "Optional: enter a custom provider address.",
-    openai_compatible: "Required for a custom OpenAI-compatible service."
+    ollama: "http://127.0.0.1:11434",
+    openai: "https://api.openai.com/v1",
+    lmstudio: "http://127.0.0.1:1234/v1",
+    openai_compatible: "http://127.0.0.1:8080/v1"
   }[llmProviderSelect.value] || "Enter a custom provider address.";
   llmBaseUrlInput.placeholder = baseUrlPlaceholder;
   const isGenericLocal = llmProviderSelect.value === "openai_compatible";
-  providerAdvancedSettings.open = isGenericLocal || Boolean(llmBaseUrlInput.value.trim());
   llmBaseUrlInput.required = isGenericLocal;
-  document.getElementById("llmBaseUrlHelp").textContent = isGenericLocal
-    ? "Enter the address for your custom model service."
-    : "Normally leave this blank. Use it only for a custom provider address or proxy.";
+  const baseUrlHelp = {
+    ollama: "Ollama default port: 11434. Example: http://127.0.0.1:11434",
+    openai: "OpenAI default: https://api.openai.com/v1. Custom Azure or proxy addresses are also supported.",
+    lmstudio: "LM Studio default port: 1234. Include /v1: http://127.0.0.1:1234/v1",
+    openai_compatible: "Enter the server address and include /v1 when required. Example: http://127.0.0.1:8080/v1"
+  }[llmProviderSelect.value] || "Enter the provider address.";
+  document.getElementById("llmBaseUrlHelp").textContent = baseUrlHelp;
 }
 
 function updateSettingsFields(settings) {

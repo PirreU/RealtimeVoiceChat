@@ -88,7 +88,7 @@ python -m pip install -r requirements.txt
 python code/server.py
 ```
 
-Open the local app in your browser. In Settings, use **Find models on this computer** to detect Ollama or LM Studio, or select a provider manually. No provider address is needed for the usual local setup. **Test connection** checks the selected provider before you save. Advanced connection settings remain available for custom model servers. This project is intentionally app-first: the app should work as one local interface with several supported backends instead of forcing a separate installer or server/client split.
+Open the local app in your browser. In Settings, use **Find models on this computer** to detect Ollama or LM Studio, or select a provider manually. No provider address is needed for the usual local setup. The **Provider address** field is available for custom addresses: Ollama normally uses port `11434`, while LM Studio normally uses port `1234` and the address should include `/v1`. **Test connection** checks the selected provider before you save. This project is intentionally app-first: the app should work as one local interface with several supported backends instead of forcing a separate installer or server/client split.
 
 ---
 
@@ -118,7 +118,7 @@ Open [http://localhost:8000](http://localhost:8000) and allow microphone access.
 
 ### Testing with a model server on another computer
 
-For normal use, the app looks for Ollama or LM Studio on the same computer. In Windows Sandbox, `localhost` means the Sandbox, not the Windows host. To test against LM Studio on the host, enable network serving in LM Studio, allow it through the host firewall, and enter the host address in **Advanced connection options** in the Sandbox app. This is a test-only setting; do not hard-code personal addresses into the project.
+For normal use, the app looks for Ollama or LM Studio on the same computer. In Windows Sandbox, `localhost` means the Sandbox, not the Windows host. To test against LM Studio on the host, enable network serving in LM Studio, allow it through the host firewall, and enter the host address in the **Provider address** field in the Sandbox app, including `/v1` (for example, `http://HOST_IP:1234/v1`). This is a test-only setting; do not hard-code personal addresses into the project.
 
 ### Sharing the project safely
 

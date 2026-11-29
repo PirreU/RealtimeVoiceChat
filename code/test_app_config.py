@@ -28,3 +28,21 @@ def test_allows_valid_local_openai_compatible_url():
         )
     )
     assert settings.llm_base_url == "http://127.0.0.1:8080/v1"
+
+
+@pytest.mark.parametrize(
+    ("provider", "base_url"),
+    [
+        ("ollama", "http://127.0.0.1:11434"),
+        ("lmstudio", "http://127.0.0.1:1234/v1"),
+    ],
+)
+def test_allows_local_provider_addresses(provider, base_url):
+    settings = validate_settings(
+        AppSettings(
+            llm_provider=provider,
+            llm_model="test-model",
+            llm_base_url=base_url,
+        )
+    )
+    assert settings.llm_base_url == base_url
