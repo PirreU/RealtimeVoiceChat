@@ -1,0 +1,11 @@
+# Extension build output and local dependencies
+extension/node_modules/
+extension/dist/
+
+# Python environment, downloaded model assets, and local secrets
+service/.venv/
+service/models/
+service/.env
+service/__pycache__/
+service/**/__pycache__/
+service/.pytest_cache/
