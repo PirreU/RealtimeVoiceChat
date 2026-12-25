@@ -1,0 +1,4 @@
+{
+    "chat.editor.preferCopilotHarness": true,
+    "chat.defaultToCopilotHarness": true
+}
